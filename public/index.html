@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuckyPlugin - Твоя удача в мире RUST</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body data-color-scheme="dark">
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="header__logo" onclick="showSection('home')">
+                    <i class="fas fa-clover lucky-icon"></i>
+                    <span>LuckyPlugin</span>
+                </div>
+                
+                <nav class="header__nav">
+                    <button class="nav-btn active" data-section="home" onclick="showSection('home')">
+                        <i class="fas fa-home"></i>
+                        <span>Главная</span>
+                    </button>
+                    <button class="nav-btn" data-section="catalog" onclick="showSection('catalog')">
+                        <i class="fas fa-store"></i>
+                        <span>Каталог</span>
+                    </button>
+                    <button class="nav-btn vip-nav" data-section="vip" onclick="showSection('vip')">
+                        <i class="fas fa-crown"></i>
+                        <span>VIP</span>
+                    </button>
+                    <button class="nav-btn" data-section="forum" onclick="showSection('forum')">
+                        <i class="fas fa-comments"></i>
+                        <span>Форум</span>
+                    </button>
+                    <div class="nav-dropdown" id="adminDropdown">
+                        <button class="nav-btn admin-nav" onclick="toggleAdminDropdown()">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Админ</span>
+                            <i class="fas fa-chevron-down dropdown-arrow"></i>
+                        </button>
+                        <div class="dropdown-menu hidden" id="adminDropdownMenu">
+                            <button onclick="showSection('admin')">
+                                <i class="fas fa-chart-pie"></i>
+                                Админ-панель
+                            </button>
+                            <button onclick="showSection('moderation')">
+                                <i class="fas fa-gavel"></i>
+                                Модерация
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+                
+                <div class="header__actions">
+                    <div class="user-info" id="userInfo">
+                        <div class="balance">
+                            <i class="fas fa-ruble-sign"></i>
+                            <span id="userBalance">75000</span>
+                        </div>
+                        <div class="vip-status" id="userVipStatus">
+                            <i class="fas fa-infinity"></i>
+                            <span>Lifetime</span>
+                        </div>
+                        <div class="user-avatar" id="userAvatar">
+                            <span>LA</span>
+                        </div>
+                    </div>
+                    <button class="cart-btn-header" id="cartToggle" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Sections -->
+    <main class="main-content">
+    
+        <!-- Home Section -->
+        <section class="section active" id="section-home">
+            <div class="hero-section">
+                <div class="container">
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <h1 class="hero-title">
+                                <span class="lucky-text">Lucky</span>Plugin
+                                <span class="tagline">v3.0.0</span>
+                            </h1>
+                            <p class="hero-subtitle">Полная экосистема для RUST разработчиков</p>
+                            <p class="hero-description">Магазин плагинов, VIP подписки и активное сообщество в одной платформе</p>
+                            <div class="hero-actions">
+                                <button class="btn btn--primary btn--lg" onclick="showSection('catalog')">
+                                    <i class="fas fa-store"></i>
+                                    Открыть каталог
+                                </button>
+                                <button class="btn btn--outline btn--lg" onclick="showSection('vip')">
+                                    <i class="fas fa-crown"></i>
+                                    VIP подписки
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="stat-card">
+                                <div class="stat-number">23,764</div>
+                                <div class="stat-label">Пользователей</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">234</div>
+                                <div class="stat-label">VIP участников</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">1,547</div>
+                                <div class="stat-label">Постов на форуме</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="container">
+                <div class="features-section">
+                    <h2>Возможности платформы</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <h3>Магазин плагинов</h3>
+                            <p>25+ качественных плагинов для RUST серверов с продвинутой системой фильтрации</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <h3>VIP подписки</h3>
+                            <p>4 уровня VIP с эксклюзивными привилегиями, скидками и доступом к премиум контенту</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h3>Форум сообщества</h3>
+                            <p>Активное сообщество с 6 разделами, системой репутации и модерацией</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <h3>Аналитика</h3>
+                            <p>Детальная статистика продаж, пользователей и активности сообщества</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalog Section -->
+        <section class="section" id="section-catalog">
+            <div class="container">
+                <div class="catalog-layout">
+                    <aside class="filters-sidebar" id="filtersSidebar">
+                        <div class="filters-header">
+                            <h3><i class="fas fa-filter"></i> Фильтры</h3>
+                        </div>
+                        <div class="filters-content">
+                            <div class="filter-group">
+                                <label class="filter-label">Категории</label>
+                                <div class="filter-options" id="categoryFilters">
+                                    <label class="filter-option">
+                                        <input type="radio" name="category" value="" checked>
+                                        <span>Все <span class="filter-count">(25)</span></span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="radio" name="category" value="economy">
+                                        <span>Экономика <span class="filter-count">(4)</span></span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="radio" name="category" value="admin">
+                                        <span>Админ <span class="filter-count">(5)</span></span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="radio" name="category" value="pvp">
+                                        <span>PvE/PvP <span class="filter-count">(6)</span></span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="radio" name="category" value="qol">
+                                        <span>QoL <span class="filter-count">(4)</span></span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="radio" name="category" value="social">
+                                        <span>Соц. системы <span class="filter-count">(3)</span></span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="radio" name="category" value="vip">
+                                        <span>VIP <span class="filter-count">(3)</span></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="filter-group">
+                                <label class="filter-label">Цена</label>
+                                <div class="filter-options">
+                                    <label class="filter-option">
+                                        <input type="radio" name="price" value="" checked>
+                                        <span>Все</span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="radio" name="price" value="free">
+                                        <span>Бесплатные</span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="radio" name="price" value="0-500">
+                                        <span>До 500₽</span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="radio" name="price" value="500-1000">
+                                        <span>500-1000₽</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button class="btn btn--outline btn--full-width" onclick="resetAllFilters()">
+                                <i class="fas fa-refresh"></i>
+                                Сбросить фильтры
+                            </button>
+                        </div>
+                    </aside>
+
+                    <div class="catalog-main">
+                        <div class="catalog-header">
+                            <h1>Каталог плагинов</h1>
+                            <div class="catalog-controls">
+                                <div class="search-container">
+                                    <input type="text" id="searchInput" placeholder="Поиск плагинов..." class="search-input">
+                                    <i class="fas fa-search search-icon"></i>
+                                </div>
+                                <select id="sortFilter" class="form-control">
+                                    <option value="popular">По популярности</option>
+                                    <option value="price-asc">Цена: по возрастанию</option>
+                                    <option value="price-desc">Цена: по убыванию</option>
+                                    <option value="rating">По рейтингу</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="plugins-grid" id="pluginsGrid">
+                            <!-- Plugins will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIP Section -->
+        <section class="section" id="section-vip">
+            <div class="vip-hero">
+                <div class="container">
+                    <div class="vip-hero-content">
+                        <h1><i class="fas fa-crown"></i> VIP Подписки</h1>
+                        <p>Получите эксклюзивные привилегии и доступ к премиум контенту</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="container">
+                <div class="vip-plans-grid" id="vipPlansGrid">
+                    <!-- VIP plans will be rendered here -->
+                </div>
+                
+                <div class="vip-benefits-section">
+                    <h2>Преимущества VIP подписки</h2>
+                    <div class="benefits-grid">
+                        <div class="benefit-item">
+                            <i class="fas fa-percentage"></i>
+                            <h3>Скидки на покупки</h3>
+                            <p>До 30% скидки на все плагины</p>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-star"></i>
+                            <h3>Эксклюзивный контент</h3>
+                            <p>Доступ к VIP плагинам и бета-версиям</p>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-headset"></i>
+                            <h3>Приоритетная поддержка</h3>
+                            <p>Быстрая помощь и персональные консультации</p>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-users"></i>
+                            <h3>VIP сообщество</h3>
+                            <p>Эксклюзивные разделы форума и мероприятия</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Forum Section -->
+        <section class="section" id="section-forum">
+            <div class="container">
+                <div class="forum-header">
+                    <h1><i class="fas fa-comments"></i> Форум сообщества</h1>
+                    <div class="forum-stats">
+                        <span><strong>389</strong> тем</span>
+                        <span><strong>1,547</strong> сообщений</span>
+                        <span><strong>1,847</strong> активных пользователей</span>
+                    </div>
+                </div>
+
+                <div class="forum-layout">
+                    <aside class="forum-sidebar">
+                        <div class="forum-user-card">
+                            <div class="user-avatar">LA</div>
+                            <div class="user-info">
+                                <div class="username">LuckyAdmin</div>
+                                <div class="user-status">Lifetime VIP</div>
+                                <div class="user-stats">
+                                    <span>Репутация: <strong>2,500</strong></span>
+                                    <span>Сообщений: <strong>45</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="forum-quick-actions">
+                            <button class="btn btn--primary btn--full-width" onclick="showCreateTopicModal()">
+                                <i class="fas fa-plus"></i>
+                                Создать тему
+                            </button>
+                        </div>
+                    </aside>
+
+                    <div class="forum-main">
+                        <div class="forum-categories" id="forumCategories">
+                            <!-- Forum categories will be rendered here -->
+                        </div>
+                        
+                        <div class="forum-topics" id="forumTopics">
+                            <!-- Forum topics will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Panel Section -->
+        <section class="section" id="section-admin">
+            <div class="container">
+                <div class="admin-header">
+                    <h1><i class="fas fa-chart-pie"></i> Админ-панель</h1>
+                    <div class="admin-controls">
+                        <button class="btn btn--primary">
+                            <i class="fas fa-sync"></i>
+                            Обновить данные
+                        </button>
+                    </div>
+                </div>
+
+                <div class="admin-stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-ruble-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number">345,678₽</div>
+                            <div class="stat-label">Общая выручка</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-month"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number">52,150₽</div>
+                            <div class="stat-label">Доход за месяц</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number">23,764</div>
+                            <div class="stat-label">Всего пользователей</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number">234</div>
+                            <div class="stat-label">VIP пользователей</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-charts">
+                    <div class="chart-container">
+                        <h3>Продажи по месяцам</h3>
+                        <div class="chart-placeholder">
+                            <canvas id="salesChart" style="position: relative; height: 300px;"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-tables">
+                    <div class="admin-table-section">
+                        <h3>Последние заказы</h3>
+                        <div class="table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Пользователь</th>
+                                        <th>Плагин</th>
+                                        <th>Сумма</th>
+                                        <th>Дата</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentOrdersTable">
+                                    <!-- Orders will be rendered here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Moderation Section -->
+        <section class="section" id="section-moderation">
+            <div class="container">
+                <div class="moderation-header">
+                    <h1><i class="fas fa-gavel"></i> Модерация</h1>
+                    <div class="moderation-stats">
+                        <span class="mod-stat">
+                            <i class="fas fa-flag"></i>
+                            <strong>3</strong> жалобы на рассмотрении
+                        </span>
+                        <span class="mod-stat">
+                            <i class="fas fa-eye"></i>
+                            <strong>12</strong> постов на проверке
+                        </span>
+                    </div>
+                </div>
+
+                <div class="moderation-tabs">
+                    <button class="tab-btn active" data-tab="reports" onclick="switchModerationTab('reports')">
+                        <i class="fas fa-flag"></i>
+                        Жалобы
+                    </button>
+                    <button class="tab-btn" data-tab="posts" onclick="switchModerationTab('posts')">
+                        <i class="fas fa-comments"></i>
+                        Посты на проверке
+                    </button>
+                    <button class="tab-btn" data-tab="users" onclick="switchModerationTab('users')">
+                        <i class="fas fa-users"></i>
+                        Пользователи
+                    </button>
+                </div>
+
+                <div class="moderation-content">
+                    <div class="mod-tab-content active" id="mod-tab-reports">
+                        <div class="moderation-list" id="reportsList">
+                            <!-- Reports will be rendered here -->
+                        </div>
+                    </div>
+                    
+                    <div class="mod-tab-content" id="mod-tab-posts">
+                        <div class="moderation-list" id="postsList">
+                            <!-- Posts for review will be rendered here -->
+                        </div>
+                    </div>
+                    
+                    <div class="mod-tab-content" id="mod-tab-users">
+                        <div class="users-management" id="usersList">
+                            <!-- Users list will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    
+    <!-- Plugin Details Modal -->
+    <div class="modal hidden" id="pluginModal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3 id="modalTitle">Plugin Name</h3>
+                <button class="modal__close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal__body">
+                <div id="modalContent">
+                    <!-- Plugin details will be rendered here -->
+                </div>
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn--outline" onclick="toggleFavorite(currentPluginId)">
+                    <i class="fas fa-heart"></i>
+                    В избранное
+                </button>
+                <button class="btn btn--primary" onclick="addToCart(currentPluginId); closeModal()">
+                    <i class="fas fa-shopping-cart"></i>
+                    В корзину
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIP Subscription Modal -->
+    <div class="modal hidden" id="vipModal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3 id="vipModalTitle">VIP Plan</h3>
+                <button class="modal__close" onclick="closeVipModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal__body">
+                <div id="vipModalContent">
+                    <!-- VIP plan details will be rendered here -->
+                </div>
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn--outline" onclick="closeVipModal()">Отмена</button>
+                <button class="btn btn--primary" onclick="subscribeToVip()">
+                    <i class="fas fa-crown"></i>
+                    Оформить подписку
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Topic Modal -->
+    <div class="modal hidden" id="createTopicModal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3>Создать новую тему</h3>
+                <button class="modal__close" onclick="closeCreateTopicModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal__body">
+                <form id="createTopicForm">
+                    <div class="form-group">
+                        <label class="form-label">Раздел</label>
+                        <select class="form-control" id="topicCategory" required>
+                            <option value="">Выберите раздел</option>
+                            <option value="general">Общий раздел</option>
+                            <option value="support">Помощь и поддержка</option>
+                            <option value="development">Разработка</option>
+                            <option value="reviews">Отзывы и предложения</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Заголовок темы</label>
+                        <input type="text" class="form-control" id="topicTitle" placeholder="Введите заголовок темы" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Содержание</label>
+                        <textarea class="form-control" id="topicContent" rows="6" placeholder="Напишите содержание темы..." required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn--outline" onclick="closeCreateTopicModal()">Отмена</button>
+                <button class="btn btn--primary" onclick="createTopic()">
+                    <i class="fas fa-plus"></i>
+                    Создать тему
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar hidden" id="cartSidebar">
+        <div class="cart__header">
+            <h3>
+                <i class="fas fa-shopping-cart"></i>
+                Корзина
+                <span id="cartItemCount">(0)</span>
+            </h3>
+            <button class="cart__close" onclick="closeCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart__items" id="cartItems">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-cart empty-cart-icon"></i>
+                <p>Корзина пуста</p>
+                <p class="empty-cart-subtitle">Добавьте плагины для покупки</p>
+            </div>
+        </div>
+        
+        <div class="cart__footer">
+            <div class="cart__total">
+                <div class="total-row">
+                    <span>Итого:</span>
+                    <span id="cartTotal" class="total-price">0₽</span>
+                </div>
+            </div>
+            <button class="btn btn--primary btn--full-width checkout-btn" id="checkoutBtn" onclick="checkout()" disabled>
+                <i class="fas fa-credit-card"></i>
+                Оформить заказ
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+	<script src="script.js"></script>
+</body>
+</html>
